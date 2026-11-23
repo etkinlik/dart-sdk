@@ -1,7 +1,11 @@
+## 2.0.12
+
+- Regenerated from OpenAPI 2.0.12; new release tag (`v2.0.11` immutable on GitHub after first publish).
+- Event model: `modified_at` field. `sort_by=updated` on list events.
+
 ## 2.0.11
 
-- Regenerated from OpenAPI 2.0.11; published via GitHub Actions OIDC under publisher `etkinlik.io`.
-- Event model: `modified_at` field. `sort_by=updated` on list events.
+- OpenAPI 2.0.11; pub.dev may not match if CI could not re-publish — use **2.0.12**.
 
 ## 2.0.10
 
