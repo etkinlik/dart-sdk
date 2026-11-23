@@ -25,7 +25,7 @@ void main() {
       // TODO
     });
 
-    // Event URL on Etkinlik.io.
+    // Event page on Etkinlik.io. Includes `publisher_code` for the authenticated publisher so the page can remember that publisher for 30 days. This value is the publisher code, not the API token. 
     // String url
     test('to test the property `url`', () async {
       // TODO
@@ -85,7 +85,7 @@ void main() {
       // TODO
     });
 
-    // Ticket URL when available; otherwise redirects to the event page. 
+    // Direct ticket URL. Includes `publisher_code` (not the API token). When a ticket partner URL is missing, the redirect falls back to the event page. 
     // String ticketUrl
     test('to test the property `ticketUrl`', () async {
       // TODO

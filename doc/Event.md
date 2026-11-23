@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **id** | **int** | Event ID. | 
 **name** | **String** | Event name. | 
 **slug** | **String** | Event slug. | 
-**url** | **String** | Event URL on Etkinlik.io. | 
+**url** | **String** | Event page on Etkinlik.io. Includes `publisher_code` for the authenticated publisher so the page can remember that publisher for 30 days. This value is the publisher code, not the API token.  | 
 **content** | **String** | Event HTML content with detailed information.  | 
 **start** | [**DateTime**](DateTime.md) | **Deprecated.** Legacy event start in ISO8601 with offset for the event's `timezone` (wall-clock presentation). Still returned for backward compatibility. New integrations must use `start_r001` with `timezone`.  | 
 **startR001** | [**DateTime**](DateTime.md) | Event start instant in UTC (ISO8601). Prefer with `end_r001` and `timezone` for new integrations.  | 
@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **timezone** | **String** | IANA timezone identifier for the event (e.g. `Europe/Istanbul`). Always present and valid. Use with `start_r001` / `end_r001` for display in local wall-clock time.  | 
 **isFree** | **bool** | `true` if the event is free, otherwise `false`.  | 
 **posterUrl** | **String** | Event poster image URL. | 
-**ticketUrl** | **String** | Ticket URL when available; otherwise redirects to the event page.  | 
+**ticketUrl** | **String** | Direct ticket URL. Includes `publisher_code` (not the API token). When a ticket partner URL is missing, the redirect falls back to the event page.  | 
 **phone** | **String** | Contact phone for the event; null when not set. | [optional] 
 **email** | **String** | Contact email for the event; null when not set. | [optional] 
 **facebookUrl** | **String** | Facebook profile or page for the event; null when not set. | [optional] 

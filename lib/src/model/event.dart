@@ -20,7 +20,7 @@ part 'event.g.dart';
 /// * [id] - Event ID.
 /// * [name] - Event name.
 /// * [slug] - Event slug.
-/// * [url] - Event URL on Etkinlik.io.
+/// * [url] - Event page on Etkinlik.io. Includes `publisher_code` for the authenticated publisher so the page can remember that publisher for 30 days. This value is the publisher code, not the API token.
 /// * [content] - Event HTML content with detailed information.
 /// * [start] - **Deprecated.** Legacy event start in ISO8601 with offset for the event's `timezone` (wall-clock presentation). Still returned for backward compatibility. New integrations must use `start_r001` with `timezone`.
 /// * [startR001] - Event start instant in UTC (ISO8601). Prefer with `end_r001` and `timezone` for new integrations.
@@ -30,7 +30,7 @@ part 'event.g.dart';
 /// * [timezone] - IANA timezone identifier for the event (e.g. `Europe/Istanbul`). Always present and valid. Use with `start_r001` / `end_r001` for display in local wall-clock time.
 /// * [isFree] - `true` if the event is free, otherwise `false`.
 /// * [posterUrl] - Event poster image URL.
-/// * [ticketUrl] - Ticket URL when available; otherwise redirects to the event page.
+/// * [ticketUrl] - Direct ticket URL. Includes `publisher_code` (not the API token). When a ticket partner URL is missing, the redirect falls back to the event page.
 /// * [phone] - Contact phone for the event; null when not set.
 /// * [email] - Contact email for the event; null when not set.
 /// * [facebookUrl] - Facebook profile or page for the event; null when not set.
@@ -60,7 +60,7 @@ abstract class Event implements Built<Event, EventBuilder> {
   @BuiltValueField(wireName: r'slug')
   String get slug;
 
-  /// Event URL on Etkinlik.io.
+  /// Event page on Etkinlik.io. Includes `publisher_code` for the authenticated publisher so the page can remember that publisher for 30 days. This value is the publisher code, not the API token.
   @BuiltValueField(wireName: r'url')
   String get url;
 
@@ -102,7 +102,7 @@ abstract class Event implements Built<Event, EventBuilder> {
   @BuiltValueField(wireName: r'poster_url')
   String get posterUrl;
 
-  /// Ticket URL when available; otherwise redirects to the event page.
+  /// Direct ticket URL. Includes `publisher_code` (not the API token). When a ticket partner URL is missing, the redirect falls back to the event page.
   @BuiltValueField(wireName: r'ticket_url')
   String get ticketUrl;
 
