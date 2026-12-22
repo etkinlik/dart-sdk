@@ -11,13 +11,18 @@ part 'event_impression_request.g.dart';
 /// EventImpressionRequest
 ///
 /// Properties:
-/// * [userAgent] - Optional. When sent, stored on the impression record.
+/// * [userAgent] - Required. Visitor's browser user-agent string. Stored on the impression record and used for bot filtering.
+/// * [ip] - Required. Visitor's IP address (IPv4 or IPv6). Stored on the impression record and used for region analysis and deduplication.
 @BuiltValue()
 abstract class EventImpressionRequest
     implements Built<EventImpressionRequest, EventImpressionRequestBuilder> {
-  /// Optional. When sent, stored on the impression record.
+  /// Required. Visitor's browser user-agent string. Stored on the impression record and used for bot filtering.
   @BuiltValueField(wireName: r'user_agent')
-  String? get userAgent;
+  String get userAgent;
+
+  /// Required. Visitor's IP address (IPv4 or IPv6). Stored on the impression record and used for region analysis and deduplication.
+  @BuiltValueField(wireName: r'ip')
+  String get ip;
 
   EventImpressionRequest._();
 
@@ -49,13 +54,16 @@ class _$EventImpressionRequestSerializer
     EventImpressionRequest object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.userAgent != null) {
-      yield r'user_agent';
-      yield serializers.serialize(
-        object.userAgent,
-        specifiedType: const FullType(String),
-      );
-    }
+    yield r'user_agent';
+    yield serializers.serialize(
+      object.userAgent,
+      specifiedType: const FullType(String),
+    );
+    yield r'ip';
+    yield serializers.serialize(
+      object.ip,
+      specifiedType: const FullType(String),
+    );
   }
 
   @override
@@ -87,6 +95,13 @@ class _$EventImpressionRequestSerializer
             specifiedType: const FullType(String),
           ) as String;
           result.userAgent = valueDes;
+          break;
+        case r'ip':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.ip = valueDes;
           break;
         default:
           unhandled.add(key);

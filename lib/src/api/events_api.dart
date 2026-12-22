@@ -249,7 +249,7 @@ class EventsApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<EventImpressionCreated>> recordEventImpression({
     required int id,
-    EventImpressionRequest? eventImpressionRequest,
+    required EventImpressionRequest eventImpressionRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -283,9 +283,8 @@ class EventsApi {
 
     try {
       const type = FullType(EventImpressionRequest);
-      bodyData = eventImpressionRequest == null
-          ? null
-          : _serializers.serialize(eventImpressionRequest, specifiedType: type);
+      bodyData =
+          _serializers.serialize(eventImpressionRequest, specifiedType: type);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: options.compose(

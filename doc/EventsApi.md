@@ -150,7 +150,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| Event ID. | 
- **eventImpressionRequest** | [**EventImpressionRequest**](EventImpressionRequest.md)|  | [optional] 
+ **eventImpressionRequest** | [**EventImpressionRequest**](EventImpressionRequest.md)|  | 
 
 ### Return type
 
