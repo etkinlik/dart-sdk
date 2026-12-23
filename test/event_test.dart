@@ -67,6 +67,12 @@ void main() {
       // TODO
     });
 
+    // Whether the event itself is going ahead. `SCHEDULED`: it takes place as planned (this includes events whose tickets are sold out or sold only elsewhere; ticket sales are not part of this field). `CANCELED`: the event will not take place; its page stays available, but there is no ticket link to follow and no countdown. `POSTPONED`: the event has been postponed and the date shown may no longer apply. A canceled or postponed event stays in the list until its start time passes, so integrations that follow `sort_by=updated` learn of the change there. Unknown future values must be treated as `SCHEDULED`. 
+    // String eventStatus
+    test('to test the property `eventStatus`', () async {
+      // TODO
+    });
+
     // IANA timezone identifier for the event (e.g. `Europe/Istanbul`). Always present and valid. Use with `start_r001` / `end_r001` for display in local wall-clock time. 
     // String timezone
     test('to test the property `timezone`', () async {

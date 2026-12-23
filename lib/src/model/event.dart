@@ -27,6 +27,7 @@ part 'event.g.dart';
 /// * [end] - **Deprecated.** Legacy event end in ISO8601 with offset for the event's `timezone`. Still returned for backward compatibility. When the event has no scheduled end (`end_r001` is null), this value is local `start` plus 2 hours. New integrations must use `end_r001` with `timezone`.
 /// * [endR001] - Actual scheduled end instant in UTC (ISO8601) when available; null when the event has no end time. Prefer with `start_r001` for new integrations.
 /// * [modifiedAt] - Last content or source-data update instant in UTC (ISO8601). Use with `sort_by=updated` to list recently changed events.
+/// * [eventStatus] - Whether the event itself is going ahead. `SCHEDULED`: it takes place as planned (this includes events whose tickets are sold out or sold only elsewhere; ticket sales are not part of this field). `CANCELED`: the event will not take place; its page stays available, but there is no ticket link to follow and no countdown. `POSTPONED`: the event has been postponed and the date shown may no longer apply. A canceled or postponed event stays in the list until its start time passes, so integrations that follow `sort_by=updated` learn of the change there. Unknown future values must be treated as `SCHEDULED`.
 /// * [timezone] - IANA timezone identifier for the event (e.g. `Europe/Istanbul`). Always present and valid. Use with `start_r001` / `end_r001` for display in local wall-clock time.
 /// * [isFree] - `true` if the event is free, otherwise `false`.
 /// * [posterUrl] - Event poster image URL.
@@ -89,6 +90,11 @@ abstract class Event implements Built<Event, EventBuilder> {
   /// Last content or source-data update instant in UTC (ISO8601). Use with `sort_by=updated` to list recently changed events.
   @BuiltValueField(wireName: r'modified_at')
   DateTime get modifiedAt;
+
+  /// Whether the event itself is going ahead. `SCHEDULED`: it takes place as planned (this includes events whose tickets are sold out or sold only elsewhere; ticket sales are not part of this field). `CANCELED`: the event will not take place; its page stays available, but there is no ticket link to follow and no countdown. `POSTPONED`: the event has been postponed and the date shown may no longer apply. A canceled or postponed event stays in the list until its start time passes, so integrations that follow `sort_by=updated` learn of the change there. Unknown future values must be treated as `SCHEDULED`.
+  @BuiltValueField(wireName: r'event_status')
+  EventEventStatusEnum get eventStatus;
+  // enum eventStatusEnum {  SCHEDULED,  CANCELED,  POSTPONED,  };
 
   /// IANA timezone identifier for the event (e.g. `Europe/Istanbul`). Always present and valid. Use with `start_r001` / `end_r001` for display in local wall-clock time.
   @BuiltValueField(wireName: r'timezone')
@@ -239,6 +245,11 @@ class _$EventSerializer implements PrimitiveSerializer<Event> {
     yield serializers.serialize(
       object.modifiedAt,
       specifiedType: const FullType(DateTime),
+    );
+    yield r'event_status';
+    yield serializers.serialize(
+      object.eventStatus,
+      specifiedType: const FullType(EventEventStatusEnum),
     );
     yield r'timezone';
     yield serializers.serialize(
@@ -453,6 +464,13 @@ class _$EventSerializer implements PrimitiveSerializer<Event> {
           ) as DateTime;
           result.modifiedAt = valueDes;
           break;
+        case r'event_status':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(EventEventStatusEnum),
+          ) as EventEventStatusEnum;
+          result.eventStatus = valueDes;
+          break;
         case r'timezone':
           final valueDes = serializers.deserialize(
             value,
@@ -624,6 +642,32 @@ class _$EventSerializer implements PrimitiveSerializer<Event> {
     );
     return result.build();
   }
+}
+
+class EventEventStatusEnum extends EnumClass {
+  /// Whether the event itself is going ahead. `SCHEDULED`: it takes place as planned (this includes events whose tickets are sold out or sold only elsewhere; ticket sales are not part of this field). `CANCELED`: the event will not take place; its page stays available, but there is no ticket link to follow and no countdown. `POSTPONED`: the event has been postponed and the date shown may no longer apply. A canceled or postponed event stays in the list until its start time passes, so integrations that follow `sort_by=updated` learn of the change there. Unknown future values must be treated as `SCHEDULED`.
+  @BuiltValueEnumConst(wireName: r'SCHEDULED')
+  static const EventEventStatusEnum SCHEDULED =
+      _$eventEventStatusEnum_SCHEDULED;
+
+  /// Whether the event itself is going ahead. `SCHEDULED`: it takes place as planned (this includes events whose tickets are sold out or sold only elsewhere; ticket sales are not part of this field). `CANCELED`: the event will not take place; its page stays available, but there is no ticket link to follow and no countdown. `POSTPONED`: the event has been postponed and the date shown may no longer apply. A canceled or postponed event stays in the list until its start time passes, so integrations that follow `sort_by=updated` learn of the change there. Unknown future values must be treated as `SCHEDULED`.
+  @BuiltValueEnumConst(wireName: r'CANCELED')
+  static const EventEventStatusEnum CANCELED = _$eventEventStatusEnum_CANCELED;
+
+  /// Whether the event itself is going ahead. `SCHEDULED`: it takes place as planned (this includes events whose tickets are sold out or sold only elsewhere; ticket sales are not part of this field). `CANCELED`: the event will not take place; its page stays available, but there is no ticket link to follow and no countdown. `POSTPONED`: the event has been postponed and the date shown may no longer apply. A canceled or postponed event stays in the list until its start time passes, so integrations that follow `sort_by=updated` learn of the change there. Unknown future values must be treated as `SCHEDULED`.
+  @BuiltValueEnumConst(wireName: r'POSTPONED')
+  static const EventEventStatusEnum POSTPONED =
+      _$eventEventStatusEnum_POSTPONED;
+
+  static Serializer<EventEventStatusEnum> get serializer =>
+      _$eventEventStatusEnumSerializer;
+
+  const EventEventStatusEnum._(super.name);
+
+  static BuiltSet<EventEventStatusEnum> get values =>
+      _$eventEventStatusEnumValues;
+  static EventEventStatusEnum valueOf(String name) =>
+      _$eventEventStatusEnumValueOf(name);
 }
 
 class EventVenueTypeEnum extends EnumClass {

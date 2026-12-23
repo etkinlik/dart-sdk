@@ -1,3 +1,8 @@
+## 2.0.14
+
+- Regenerated from OpenAPI 2.0.14.
+- Event model: `event_status` field (`SCHEDULED`, `CANCELED` or `POSTPONED`). Canceled and postponed events stay in the list until their start time passes. Existing fields are unchanged.
+
 ## 2.0.13
 
 - Regenerated from OpenAPI 2.0.13.

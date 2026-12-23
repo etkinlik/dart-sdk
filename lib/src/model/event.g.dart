@@ -6,6 +6,33 @@ part of 'event.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
+const EventEventStatusEnum _$eventEventStatusEnum_SCHEDULED =
+    const EventEventStatusEnum._('SCHEDULED');
+const EventEventStatusEnum _$eventEventStatusEnum_CANCELED =
+    const EventEventStatusEnum._('CANCELED');
+const EventEventStatusEnum _$eventEventStatusEnum_POSTPONED =
+    const EventEventStatusEnum._('POSTPONED');
+
+EventEventStatusEnum _$eventEventStatusEnumValueOf(String name) {
+  switch (name) {
+    case 'SCHEDULED':
+      return _$eventEventStatusEnum_SCHEDULED;
+    case 'CANCELED':
+      return _$eventEventStatusEnum_CANCELED;
+    case 'POSTPONED':
+      return _$eventEventStatusEnum_POSTPONED;
+    default:
+      throw ArgumentError(name);
+  }
+}
+
+final BuiltSet<EventEventStatusEnum> _$eventEventStatusEnumValues =
+    BuiltSet<EventEventStatusEnum>(const <EventEventStatusEnum>[
+  _$eventEventStatusEnum_SCHEDULED,
+  _$eventEventStatusEnum_CANCELED,
+  _$eventEventStatusEnum_POSTPONED,
+]);
+
 const EventVenueTypeEnum _$eventVenueTypeEnum_venue =
     const EventVenueTypeEnum._('venue');
 const EventVenueTypeEnum _$eventVenueTypeEnum_online =
@@ -33,8 +60,40 @@ final BuiltSet<EventVenueTypeEnum> _$eventVenueTypeEnumValues =
   _$eventVenueTypeEnum_manual,
 ]);
 
+Serializer<EventEventStatusEnum> _$eventEventStatusEnumSerializer =
+    _$EventEventStatusEnumSerializer();
 Serializer<EventVenueTypeEnum> _$eventVenueTypeEnumSerializer =
     _$EventVenueTypeEnumSerializer();
+
+class _$EventEventStatusEnumSerializer
+    implements PrimitiveSerializer<EventEventStatusEnum> {
+  static const Map<String, Object> _toWire = const <String, Object>{
+    'SCHEDULED': 'SCHEDULED',
+    'CANCELED': 'CANCELED',
+    'POSTPONED': 'POSTPONED',
+  };
+  static const Map<Object, String> _fromWire = const <Object, String>{
+    'SCHEDULED': 'SCHEDULED',
+    'CANCELED': 'CANCELED',
+    'POSTPONED': 'POSTPONED',
+  };
+
+  @override
+  final Iterable<Type> types = const <Type>[EventEventStatusEnum];
+  @override
+  final String wireName = 'EventEventStatusEnum';
+
+  @override
+  Object serialize(Serializers serializers, EventEventStatusEnum object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      _toWire[object.name] ?? object.name;
+
+  @override
+  EventEventStatusEnum deserialize(Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      EventEventStatusEnum.valueOf(
+          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+}
 
 class _$EventVenueTypeEnumSerializer
     implements PrimitiveSerializer<EventVenueTypeEnum> {
@@ -88,6 +147,8 @@ class _$Event extends Event {
   @override
   final DateTime modifiedAt;
   @override
+  final EventEventStatusEnum eventStatus;
+  @override
   final String timezone;
   @override
   final bool isFree;
@@ -140,6 +201,7 @@ class _$Event extends Event {
       required this.end,
       this.endR001,
       required this.modifiedAt,
+      required this.eventStatus,
       required this.timezone,
       required this.isFree,
       required this.posterUrl,
@@ -181,6 +243,7 @@ class _$Event extends Event {
         end == other.end &&
         endR001 == other.endR001 &&
         modifiedAt == other.modifiedAt &&
+        eventStatus == other.eventStatus &&
         timezone == other.timezone &&
         isFree == other.isFree &&
         posterUrl == other.posterUrl &&
@@ -215,6 +278,7 @@ class _$Event extends Event {
     _$hash = $jc(_$hash, end.hashCode);
     _$hash = $jc(_$hash, endR001.hashCode);
     _$hash = $jc(_$hash, modifiedAt.hashCode);
+    _$hash = $jc(_$hash, eventStatus.hashCode);
     _$hash = $jc(_$hash, timezone.hashCode);
     _$hash = $jc(_$hash, isFree.hashCode);
     _$hash = $jc(_$hash, posterUrl.hashCode);
@@ -251,6 +315,7 @@ class _$Event extends Event {
           ..add('end', end)
           ..add('endR001', endR001)
           ..add('modifiedAt', modifiedAt)
+          ..add('eventStatus', eventStatus)
           ..add('timezone', timezone)
           ..add('isFree', isFree)
           ..add('posterUrl', posterUrl)
@@ -316,6 +381,11 @@ class EventBuilder implements Builder<Event, EventBuilder> {
   DateTime? _modifiedAt;
   DateTime? get modifiedAt => _$this._modifiedAt;
   set modifiedAt(DateTime? modifiedAt) => _$this._modifiedAt = modifiedAt;
+
+  EventEventStatusEnum? _eventStatus;
+  EventEventStatusEnum? get eventStatus => _$this._eventStatus;
+  set eventStatus(EventEventStatusEnum? eventStatus) =>
+      _$this._eventStatus = eventStatus;
 
   String? _timezone;
   String? get timezone => _$this._timezone;
@@ -412,6 +482,7 @@ class EventBuilder implements Builder<Event, EventBuilder> {
       _end = $v.end;
       _endR001 = $v.endR001;
       _modifiedAt = $v.modifiedAt;
+      _eventStatus = $v.eventStatus;
       _timezone = $v.timezone;
       _isFree = $v.isFree;
       _posterUrl = $v.posterUrl;
@@ -468,6 +539,8 @@ class EventBuilder implements Builder<Event, EventBuilder> {
             endR001: endR001,
             modifiedAt: BuiltValueNullFieldError.checkNotNull(
                 modifiedAt, r'Event', 'modifiedAt'),
+            eventStatus: BuiltValueNullFieldError.checkNotNull(
+                eventStatus, r'Event', 'eventStatus'),
             timezone: BuiltValueNullFieldError.checkNotNull(
                 timezone, r'Event', 'timezone'),
             isFree: BuiltValueNullFieldError.checkNotNull(
