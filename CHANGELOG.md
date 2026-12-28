@@ -1,3 +1,8 @@
+## 2.0.15
+
+- Regenerated from OpenAPI 2.0.15.
+- `modified_at` is also set when an event becomes available in the API after its approval, so integrations following `sort_by=updated` do not miss it. Documentation only; fields are unchanged.
+
 ## 2.0.14
 
 - Regenerated from OpenAPI 2.0.14.

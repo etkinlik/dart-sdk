@@ -61,7 +61,7 @@ void main() {
       // TODO
     });
 
-    // Last content or source-data update instant in UTC (ISO8601). Use with `sort_by=updated` to list recently changed events. 
+    // Last content or source-data update instant in UTC (ISO8601). Also set when an event becomes available in this API after its approval. Use with `sort_by=updated` to list recently changed events. 
     // DateTime modifiedAt
     test('to test the property `modifiedAt`', () async {
       // TODO
