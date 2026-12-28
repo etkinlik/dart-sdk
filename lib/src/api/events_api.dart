@@ -116,7 +116,7 @@ class EventsApi {
   /// * [endLte] - Filter events by end time (less than or equal). Valid datetime, e.g. YYYY-MM-DD HH:mm:ss.
   /// * [sortBy] - Sort order (case-insensitive). `upcoming`: upcoming events by start time ascending (default). `recent`: most recently approved (catalog additions). `updated`: most recently updated content or source data, including events that have just become available in this API (`modified_at` desc).
   /// * [skip] - Offset for pagination.
-  /// * [take] - Maximum number of results to return.
+  /// * [take] - Number of results to return. Recommended: up to 100 per request, paging with `skip`. For a one-time initial import of the catalog you may request more, so that you do not have to page. Larger responses are slower, and values above 100 are not guaranteed and may be limited in the future. Do not use them for regular syncing; follow `sort_by=updated` with `take` up to 100 instead.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request

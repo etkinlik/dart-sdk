@@ -81,7 +81,7 @@ final String startGte = startGte_example; // String | Filter events by start tim
 final String endLte = endLte_example; // String | Filter events by end time (less than or equal). Valid datetime, e.g. YYYY-MM-DD HH:mm:ss.
 final String sortBy = sortBy_example; // String | Sort order (case-insensitive). `upcoming`: upcoming events by start time ascending (default). `recent`: most recently approved (catalog additions). `updated`: most recently updated content or source data, including events that have just become available in this API (`modified_at` desc). 
 final int skip = 56; // int | Offset for pagination.
-final int take = 56; // int | Maximum number of results to return.
+final int take = 56; // int | Number of results to return. Recommended: up to 100 per request, paging with `skip`. For a one-time initial import of the catalog you may request more, so that you do not have to page. Larger responses are slower, and values above 100 are not guaranteed and may be limited in the future. Do not use them for regular syncing; follow `sort_by=updated` with `take` up to 100 instead. 
 
 try {
     final response = api.listEvents(formatIds, categoryIds, venueIds, cityIds, startGte, endLte, sortBy, skip, take);
@@ -103,7 +103,7 @@ Name | Type | Description  | Notes
  **endLte** | **String**| Filter events by end time (less than or equal). Valid datetime, e.g. YYYY-MM-DD HH:mm:ss. | [optional] 
  **sortBy** | **String**| Sort order (case-insensitive). `upcoming`: upcoming events by start time ascending (default). `recent`: most recently approved (catalog additions). `updated`: most recently updated content or source data, including events that have just become available in this API (`modified_at` desc).  | [optional] [default to 'upcoming']
  **skip** | **int**| Offset for pagination. | [optional] [default to 0]
- **take** | **int**| Maximum number of results to return. | [optional] [default to 50]
+ **take** | **int**| Number of results to return. Recommended: up to 100 per request, paging with `skip`. For a one-time initial import of the catalog you may request more, so that you do not have to page. Larger responses are slower, and values above 100 are not guaranteed and may be limited in the future. Do not use them for regular syncing; follow `sort_by=updated` with `take` up to 100 instead.  | [optional] [default to 50]
 
 ### Return type
 

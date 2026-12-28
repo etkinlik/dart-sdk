@@ -9,7 +9,7 @@ from your account.
 ```yaml
 # pubspec.yaml
 dependencies:
-  etkinlik_io_api: ^2.0.15
+  etkinlik_io_api: ^2.0.16
 ```
 
 ## Authenticate and list events
