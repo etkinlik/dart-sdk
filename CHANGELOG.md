@@ -1,3 +1,10 @@
+## 2.1.0
+
+- Regenerated from OpenAPI 2.1.0.
+- **Breaking for code that reads them:** the deprecated `start`, `end` and `venue` fields are removed from the Event model. Use `start_r001` and `end_r001` with `timezone`, and `venue_type` with `venue_data`.
+- API responses are unchanged: the legacy fields are still returned, so apps on earlier SDK versions keep working.
+- `end_r001` is null when the end time is unknown. The legacy `end` field was `start` plus 2 hours in that case, not a real end time.
+
 ## 2.0.16
 
 - Regenerated from OpenAPI 2.0.16.

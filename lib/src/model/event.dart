@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:etkinlik_io_api/src/model/venue.dart';
 import 'package:etkinlik_io_api/src/model/tag.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:etkinlik_io_api/src/model/event_venue_data.dart';
@@ -22,10 +21,8 @@ part 'event.g.dart';
 /// * [slug] - Event slug.
 /// * [url] - Event page on Etkinlik.io. Includes `publisher_code` for the authenticated publisher so the page can remember that publisher for 30 days. This value is the publisher code, not the API token.
 /// * [content] - Event HTML content with detailed information.
-/// * [start] - **Deprecated.** Legacy event start in ISO8601 with offset for the event's `timezone` (wall-clock presentation). Still returned for backward compatibility. New integrations must use `start_r001` with `timezone`.
-/// * [startR001] - Event start instant in UTC (ISO8601). Prefer with `end_r001` and `timezone` for new integrations.
-/// * [end] - **Deprecated.** Legacy event end in ISO8601 with offset for the event's `timezone`. Still returned for backward compatibility. When the event has no scheduled end (`end_r001` is null), this value is local `start` plus 2 hours. New integrations must use `end_r001` with `timezone`.
-/// * [endR001] - Actual scheduled end instant in UTC (ISO8601) when available; null when the event has no end time. Prefer with `start_r001` for new integrations.
+/// * [startR001] - Event start instant in UTC (ISO8601). Use with `timezone` to show local time.  Responses may also contain an undocumented legacy `start` field, kept for existing integrations. Do not use it; use `start_r001` with `timezone`.
+/// * [endR001] - Actual scheduled end instant in UTC (ISO8601) when available; null when the end time is unknown.  Responses may also contain an undocumented legacy `end` field, kept for existing integrations. Do not use it: when the end time is unknown, it is not a real end time but `start` plus 2 hours.
 /// * [modifiedAt] - Last content or source-data update instant in UTC (ISO8601). Also set when an event becomes available in this API after its approval. Use with `sort_by=updated` to list recently changed events.
 /// * [eventStatus] - Whether the event itself is going ahead. `SCHEDULED`: it takes place as planned (this includes events whose tickets are sold out or sold only elsewhere; ticket sales are not part of this field). `CANCELED`: the event will not take place; its page stays available, but there is no ticket link to follow and no countdown. `POSTPONED`: the event has been postponed and the date shown may no longer apply. A canceled or postponed event stays in the list until its start time passes, so integrations that follow `sort_by=updated` learn of the change there. Unknown future values must be treated as `SCHEDULED`.
 /// * [timezone] - IANA timezone identifier for the event (e.g. `Europe/Istanbul`). Always present and valid. Use with `start_r001` / `end_r001` for display in local wall-clock time.
@@ -43,8 +40,7 @@ part 'event.g.dart';
 /// * [iosUrl] - iOS app URL for the event; null when not set.
 /// * [format]
 /// * [category]
-/// * [venue] - **Deprecated.** Legacy venue object; present only when `venue_type` is `VENUE` (same registered venue as `venue_data`). Still returned for backward compatibility. New integrations must use `venue_type` and `venue_data`.
-/// * [venueType] - Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)
+/// * [venueType] - Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)  Responses may also contain an undocumented legacy `venue` field, kept for existing integrations. Do not use it; use `venue_type` with `venue_data`.
 /// * [venueData]
 /// * [tags] - Tags associated with the event.
 @BuiltValue()
@@ -69,21 +65,11 @@ abstract class Event implements Built<Event, EventBuilder> {
   @BuiltValueField(wireName: r'content')
   String get content;
 
-  /// **Deprecated.** Legacy event start in ISO8601 with offset for the event's `timezone` (wall-clock presentation). Still returned for backward compatibility. New integrations must use `start_r001` with `timezone`.
-  @Deprecated('start has been deprecated')
-  @BuiltValueField(wireName: r'start')
-  DateTime get start;
-
-  /// Event start instant in UTC (ISO8601). Prefer with `end_r001` and `timezone` for new integrations.
+  /// Event start instant in UTC (ISO8601). Use with `timezone` to show local time.  Responses may also contain an undocumented legacy `start` field, kept for existing integrations. Do not use it; use `start_r001` with `timezone`.
   @BuiltValueField(wireName: r'start_r001')
   DateTime get startR001;
 
-  /// **Deprecated.** Legacy event end in ISO8601 with offset for the event's `timezone`. Still returned for backward compatibility. When the event has no scheduled end (`end_r001` is null), this value is local `start` plus 2 hours. New integrations must use `end_r001` with `timezone`.
-  @Deprecated('end has been deprecated')
-  @BuiltValueField(wireName: r'end')
-  DateTime get end;
-
-  /// Actual scheduled end instant in UTC (ISO8601) when available; null when the event has no end time. Prefer with `start_r001` for new integrations.
+  /// Actual scheduled end instant in UTC (ISO8601) when available; null when the end time is unknown.  Responses may also contain an undocumented legacy `end` field, kept for existing integrations. Do not use it: when the end time is unknown, it is not a real end time but `start` plus 2 hours.
   @BuiltValueField(wireName: r'end_r001')
   DateTime? get endR001;
 
@@ -154,12 +140,7 @@ abstract class Event implements Built<Event, EventBuilder> {
   @BuiltValueField(wireName: r'category')
   Category get category;
 
-  /// **Deprecated.** Legacy venue object; present only when `venue_type` is `VENUE` (same registered venue as `venue_data`). Still returned for backward compatibility. New integrations must use `venue_type` and `venue_data`.
-  @Deprecated('venue has been deprecated')
-  @BuiltValueField(wireName: r'venue')
-  Venue? get venue;
-
-  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)
+  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)  Responses may also contain an undocumented legacy `venue` field, kept for existing integrations. Do not use it; use `venue_type` with `venue_data`.
   @BuiltValueField(wireName: r'venue_type')
   EventVenueTypeEnum get venueType;
   // enum venueTypeEnum {  VENUE,  ONLINE,  MANUAL,  };
@@ -219,19 +200,9 @@ class _$EventSerializer implements PrimitiveSerializer<Event> {
       object.content,
       specifiedType: const FullType(String),
     );
-    yield r'start';
-    yield serializers.serialize(
-      object.start,
-      specifiedType: const FullType(DateTime),
-    );
     yield r'start_r001';
     yield serializers.serialize(
       object.startR001,
-      specifiedType: const FullType(DateTime),
-    );
-    yield r'end';
-    yield serializers.serialize(
-      object.end,
       specifiedType: const FullType(DateTime),
     );
     if (object.endR001 != null) {
@@ -344,13 +315,6 @@ class _$EventSerializer implements PrimitiveSerializer<Event> {
       object.category,
       specifiedType: const FullType(Category),
     );
-    if (object.venue != null) {
-      yield r'venue';
-      yield serializers.serialize(
-        object.venue,
-        specifiedType: const FullType.nullable(Venue),
-      );
-    }
     yield r'venue_type';
     yield serializers.serialize(
       object.venueType,
@@ -428,26 +392,12 @@ class _$EventSerializer implements PrimitiveSerializer<Event> {
           ) as String;
           result.content = valueDes;
           break;
-        case r'start':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
-          result.start = valueDes;
-          break;
         case r'start_r001':
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(DateTime),
           ) as DateTime;
           result.startR001 = valueDes;
-          break;
-        case r'end':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
-          result.end = valueDes;
           break;
         case r'end_r001':
           final valueDes = serializers.deserialize(
@@ -585,14 +535,6 @@ class _$EventSerializer implements PrimitiveSerializer<Event> {
           ) as Category;
           result.category.replace(valueDes);
           break;
-        case r'venue':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(Venue),
-          ) as Venue?;
-          if (valueDes == null) continue;
-          result.venue.replace(valueDes);
-          break;
         case r'venue_type':
           final valueDes = serializers.deserialize(
             value,
@@ -671,15 +613,15 @@ class EventEventStatusEnum extends EnumClass {
 }
 
 class EventVenueTypeEnum extends EnumClass {
-  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)
+  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)  Responses may also contain an undocumented legacy `venue` field, kept for existing integrations. Do not use it; use `venue_type` with `venue_data`.
   @BuiltValueEnumConst(wireName: r'VENUE')
   static const EventVenueTypeEnum venue = _$eventVenueTypeEnum_venue;
 
-  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)
+  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)  Responses may also contain an undocumented legacy `venue` field, kept for existing integrations. Do not use it; use `venue_type` with `venue_data`.
   @BuiltValueEnumConst(wireName: r'ONLINE')
   static const EventVenueTypeEnum online = _$eventVenueTypeEnum_online;
 
-  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)
+  /// Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)  Responses may also contain an undocumented legacy `venue` field, kept for existing integrations. Do not use it; use `venue_type` with `venue_data`.
   @BuiltValueEnumConst(wireName: r'MANUAL')
   static const EventVenueTypeEnum manual = _$eventVenueTypeEnum_manual;
 

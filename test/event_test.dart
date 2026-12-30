@@ -37,25 +37,13 @@ void main() {
       // TODO
     });
 
-    // **Deprecated.** Legacy event start in ISO8601 with offset for the event's `timezone` (wall-clock presentation). Still returned for backward compatibility. New integrations must use `start_r001` with `timezone`. 
-    // DateTime start
-    test('to test the property `start`', () async {
-      // TODO
-    });
-
-    // Event start instant in UTC (ISO8601). Prefer with `end_r001` and `timezone` for new integrations. 
+    // Event start instant in UTC (ISO8601). Use with `timezone` to show local time.  Responses may also contain an undocumented legacy `start` field, kept for existing integrations. Do not use it; use `start_r001` with `timezone`. 
     // DateTime startR001
     test('to test the property `startR001`', () async {
       // TODO
     });
 
-    // **Deprecated.** Legacy event end in ISO8601 with offset for the event's `timezone`. Still returned for backward compatibility. When the event has no scheduled end (`end_r001` is null), this value is local `start` plus 2 hours. New integrations must use `end_r001` with `timezone`. 
-    // DateTime end
-    test('to test the property `end`', () async {
-      // TODO
-    });
-
-    // Actual scheduled end instant in UTC (ISO8601) when available; null when the event has no end time. Prefer with `start_r001` for new integrations. 
+    // Actual scheduled end instant in UTC (ISO8601) when available; null when the end time is unknown.  Responses may also contain an undocumented legacy `end` field, kept for existing integrations. Do not use it: when the end time is unknown, it is not a real end time but `start` plus 2 hours. 
     // DateTime endR001
     test('to test the property `endR001`', () async {
       // TODO
@@ -161,13 +149,7 @@ void main() {
       // TODO
     });
 
-    // **Deprecated.** Legacy venue object; present only when `venue_type` is `VENUE` (same registered venue as `venue_data`). Still returned for backward compatibility. New integrations must use `venue_type` and `venue_data`. 
-    // Venue venue
-    test('to test the property `venue`', () async {
-      // TODO
-    });
-
-    // Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object) 
+    // Venue type. - VENUE: Registered venue (`venue_data` is a Venue object) - ONLINE: Online event (`venue_data` is null) - MANUAL: Manually entered venue (`venue_data` is a VenueManual object)  Responses may also contain an undocumented legacy `venue` field, kept for existing integrations. Do not use it; use `venue_type` with `venue_data`. 
     // String venueType
     test('to test the property `venueType`', () async {
       // TODO

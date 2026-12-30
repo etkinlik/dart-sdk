@@ -137,11 +137,7 @@ class _$Event extends Event {
   @override
   final String content;
   @override
-  final DateTime start;
-  @override
   final DateTime startR001;
-  @override
-  final DateTime end;
   @override
   final DateTime? endR001;
   @override
@@ -179,8 +175,6 @@ class _$Event extends Event {
   @override
   final Category category;
   @override
-  final Venue? venue;
-  @override
   final EventVenueTypeEnum venueType;
   @override
   final EventVenueData? venueData;
@@ -196,9 +190,7 @@ class _$Event extends Event {
       required this.slug,
       required this.url,
       required this.content,
-      required this.start,
       required this.startR001,
-      required this.end,
       this.endR001,
       required this.modifiedAt,
       required this.eventStatus,
@@ -217,7 +209,6 @@ class _$Event extends Event {
       this.iosUrl,
       required this.format,
       required this.category,
-      this.venue,
       required this.venueType,
       this.venueData,
       required this.tags})
@@ -238,9 +229,7 @@ class _$Event extends Event {
         slug == other.slug &&
         url == other.url &&
         content == other.content &&
-        start == other.start &&
         startR001 == other.startR001 &&
-        end == other.end &&
         endR001 == other.endR001 &&
         modifiedAt == other.modifiedAt &&
         eventStatus == other.eventStatus &&
@@ -259,7 +248,6 @@ class _$Event extends Event {
         iosUrl == other.iosUrl &&
         format == other.format &&
         category == other.category &&
-        venue == other.venue &&
         venueType == other.venueType &&
         venueData == other.venueData &&
         tags == other.tags;
@@ -273,9 +261,7 @@ class _$Event extends Event {
     _$hash = $jc(_$hash, slug.hashCode);
     _$hash = $jc(_$hash, url.hashCode);
     _$hash = $jc(_$hash, content.hashCode);
-    _$hash = $jc(_$hash, start.hashCode);
     _$hash = $jc(_$hash, startR001.hashCode);
-    _$hash = $jc(_$hash, end.hashCode);
     _$hash = $jc(_$hash, endR001.hashCode);
     _$hash = $jc(_$hash, modifiedAt.hashCode);
     _$hash = $jc(_$hash, eventStatus.hashCode);
@@ -294,7 +280,6 @@ class _$Event extends Event {
     _$hash = $jc(_$hash, iosUrl.hashCode);
     _$hash = $jc(_$hash, format.hashCode);
     _$hash = $jc(_$hash, category.hashCode);
-    _$hash = $jc(_$hash, venue.hashCode);
     _$hash = $jc(_$hash, venueType.hashCode);
     _$hash = $jc(_$hash, venueData.hashCode);
     _$hash = $jc(_$hash, tags.hashCode);
@@ -310,9 +295,7 @@ class _$Event extends Event {
           ..add('slug', slug)
           ..add('url', url)
           ..add('content', content)
-          ..add('start', start)
           ..add('startR001', startR001)
-          ..add('end', end)
           ..add('endR001', endR001)
           ..add('modifiedAt', modifiedAt)
           ..add('eventStatus', eventStatus)
@@ -331,7 +314,6 @@ class _$Event extends Event {
           ..add('iosUrl', iosUrl)
           ..add('format', format)
           ..add('category', category)
-          ..add('venue', venue)
           ..add('venueType', venueType)
           ..add('venueData', venueData)
           ..add('tags', tags))
@@ -362,17 +344,9 @@ class EventBuilder implements Builder<Event, EventBuilder> {
   String? get content => _$this._content;
   set content(String? content) => _$this._content = content;
 
-  DateTime? _start;
-  DateTime? get start => _$this._start;
-  set start(DateTime? start) => _$this._start = start;
-
   DateTime? _startR001;
   DateTime? get startR001 => _$this._startR001;
   set startR001(DateTime? startR001) => _$this._startR001 = startR001;
-
-  DateTime? _end;
-  DateTime? get end => _$this._end;
-  set end(DateTime? end) => _$this._end = end;
 
   DateTime? _endR001;
   DateTime? get endR001 => _$this._endR001;
@@ -447,10 +421,6 @@ class EventBuilder implements Builder<Event, EventBuilder> {
   CategoryBuilder get category => _$this._category ??= CategoryBuilder();
   set category(CategoryBuilder? category) => _$this._category = category;
 
-  VenueBuilder? _venue;
-  VenueBuilder get venue => _$this._venue ??= VenueBuilder();
-  set venue(VenueBuilder? venue) => _$this._venue = venue;
-
   EventVenueTypeEnum? _venueType;
   EventVenueTypeEnum? get venueType => _$this._venueType;
   set venueType(EventVenueTypeEnum? venueType) => _$this._venueType = venueType;
@@ -477,9 +447,7 @@ class EventBuilder implements Builder<Event, EventBuilder> {
       _slug = $v.slug;
       _url = $v.url;
       _content = $v.content;
-      _start = $v.start;
       _startR001 = $v.startR001;
-      _end = $v.end;
       _endR001 = $v.endR001;
       _modifiedAt = $v.modifiedAt;
       _eventStatus = $v.eventStatus;
@@ -498,7 +466,6 @@ class EventBuilder implements Builder<Event, EventBuilder> {
       _iosUrl = $v.iosUrl;
       _format = $v.format.toBuilder();
       _category = $v.category.toBuilder();
-      _venue = $v.venue?.toBuilder();
       _venueType = $v.venueType;
       _venueData = $v.venueData?.toBuilder();
       _tags = $v.tags.toBuilder();
@@ -531,11 +498,8 @@ class EventBuilder implements Builder<Event, EventBuilder> {
             url: BuiltValueNullFieldError.checkNotNull(url, r'Event', 'url'),
             content: BuiltValueNullFieldError.checkNotNull(
                 content, r'Event', 'content'),
-            start:
-                BuiltValueNullFieldError.checkNotNull(start, r'Event', 'start'),
             startR001: BuiltValueNullFieldError.checkNotNull(
                 startR001, r'Event', 'startR001'),
-            end: BuiltValueNullFieldError.checkNotNull(end, r'Event', 'end'),
             endR001: endR001,
             modifiedAt: BuiltValueNullFieldError.checkNotNull(
                 modifiedAt, r'Event', 'modifiedAt'),
@@ -560,7 +524,6 @@ class EventBuilder implements Builder<Event, EventBuilder> {
             iosUrl: iosUrl,
             format: format.build(),
             category: category.build(),
-            venue: _venue?.build(),
             venueType: BuiltValueNullFieldError.checkNotNull(
                 venueType, r'Event', 'venueType'),
             venueData: _venueData?.build(),
@@ -573,8 +536,6 @@ class EventBuilder implements Builder<Event, EventBuilder> {
         format.build();
         _$failedField = 'category';
         category.build();
-        _$failedField = 'venue';
-        _venue?.build();
 
         _$failedField = 'venueData';
         _venueData?.build();
