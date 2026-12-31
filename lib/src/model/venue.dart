@@ -18,9 +18,9 @@ part 'venue.g.dart';
 /// * [name] - Venue name.
 /// * [slug] - Venue slug.
 /// * [about] - About the venue.
-/// * [lat] - Latitude component of the location.
-/// * [lng] - Longitude component of the location.
-/// * [status] - 0: pending approval 1: approved
+/// * [lat] - Latitude of the venue; null when its real location is not known.
+/// * [lng] - Longitude of the venue; null when its real location is not known.
+/// * [status] - 0: not published, the venue has no page on etkinlik.io 1: published
 /// * [phone] - Venue phone number; null when not set.
 /// * [webUrl] - Venue website URL; null when not set.
 /// * [facebookUrl] - Venue Facebook URL; null when not set.
@@ -47,15 +47,15 @@ abstract class Venue implements Built<Venue, VenueBuilder> {
   @BuiltValueField(wireName: r'about')
   String get about;
 
-  /// Latitude component of the location.
+  /// Latitude of the venue; null when its real location is not known.
   @BuiltValueField(wireName: r'lat')
-  String get lat;
+  String? get lat;
 
-  /// Longitude component of the location.
+  /// Longitude of the venue; null when its real location is not known.
   @BuiltValueField(wireName: r'lng')
-  String get lng;
+  String? get lng;
 
-  /// 0: pending approval 1: approved
+  /// 0: not published, the venue has no page on etkinlik.io 1: published
   @BuiltValueField(wireName: r'status')
   int get status;
 
@@ -132,16 +132,20 @@ class _$VenueSerializer implements PrimitiveSerializer<Venue> {
       object.about,
       specifiedType: const FullType(String),
     );
-    yield r'lat';
-    yield serializers.serialize(
-      object.lat,
-      specifiedType: const FullType(String),
-    );
-    yield r'lng';
-    yield serializers.serialize(
-      object.lng,
-      specifiedType: const FullType(String),
-    );
+    if (object.lat != null) {
+      yield r'lat';
+      yield serializers.serialize(
+        object.lat,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.lng != null) {
+      yield r'lng';
+      yield serializers.serialize(
+        object.lng,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'status';
     yield serializers.serialize(
       object.status,
@@ -253,15 +257,17 @@ class _$VenueSerializer implements PrimitiveSerializer<Venue> {
         case r'lat':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.lat = valueDes;
           break;
         case r'lng':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.lng = valueDes;
           break;
         case r'status':

@@ -18,9 +18,9 @@ part 'event_venue_data.g.dart';
 /// * [name] - Venue name.
 /// * [slug] - Venue slug.
 /// * [about] - About the venue.
-/// * [lat] - Latitude component of the location.
-/// * [lng] - Longitude component of the location.
-/// * [status] - 0: pending approval 1: approved
+/// * [lat] - Latitude of the venue; null when its real location is not known.
+/// * [lng] - Longitude of the venue; null when its real location is not known.
+/// * [status] - 0: not published, the venue has no page on etkinlik.io 1: published
 /// * [phone] - Venue phone number; null when not set.
 /// * [webUrl] - Venue website URL; null when not set.
 /// * [facebookUrl] - Venue Facebook URL; null when not set.

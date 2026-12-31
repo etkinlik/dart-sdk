@@ -16,9 +16,9 @@ class _$Venue extends Venue {
   @override
   final String about;
   @override
-  final String lat;
+  final String? lat;
   @override
-  final String lng;
+  final String? lng;
   @override
   final int status;
   @override
@@ -46,8 +46,8 @@ class _$Venue extends Venue {
       required this.name,
       required this.slug,
       required this.about,
-      required this.lat,
-      required this.lng,
+      this.lat,
+      this.lng,
       required this.status,
       this.phone,
       this.webUrl,
@@ -245,8 +245,8 @@ class VenueBuilder implements Builder<Venue, VenueBuilder> {
             slug: BuiltValueNullFieldError.checkNotNull(slug, r'Venue', 'slug'),
             about:
                 BuiltValueNullFieldError.checkNotNull(about, r'Venue', 'about'),
-            lat: BuiltValueNullFieldError.checkNotNull(lat, r'Venue', 'lat'),
-            lng: BuiltValueNullFieldError.checkNotNull(lng, r'Venue', 'lng'),
+            lat: lat,
+            lng: lng,
             status: BuiltValueNullFieldError.checkNotNull(
                 status, r'Venue', 'status'),
             phone: phone,

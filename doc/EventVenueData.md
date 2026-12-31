@@ -12,9 +12,9 @@ Name | Type | Description | Notes
 **name** | **String** | Venue name. | 
 **slug** | **String** | Venue slug. | 
 **about** | **String** | About the venue. | 
-**lat** | **String** | Latitude component of the location. | 
-**lng** | **String** | Longitude component of the location. | 
-**status** | **int** | 0: pending approval 1: approved  | 
+**lat** | **String** | Latitude of the venue; null when its real location is not known. | [optional] 
+**lng** | **String** | Longitude of the venue; null when its real location is not known. | [optional] 
+**status** | **int** | 0: not published, the venue has no page on etkinlik.io 1: published  | 
 **phone** | **String** | Venue phone number; null when not set. | [optional] 
 **webUrl** | **String** | Venue website URL; null when not set. | [optional] 
 **facebookUrl** | **String** | Venue Facebook URL; null when not set. | [optional] 

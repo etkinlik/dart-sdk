@@ -31,19 +31,19 @@ void main() {
       // TODO
     });
 
-    // Latitude component of the location.
+    // Latitude of the venue; null when its real location is not known.
     // String lat
     test('to test the property `lat`', () async {
       // TODO
     });
 
-    // Longitude component of the location.
+    // Longitude of the venue; null when its real location is not known.
     // String lng
     test('to test the property `lng`', () async {
       // TODO
     });
 
-    // 0: pending approval 1: approved 
+    // 0: not published, the venue has no page on etkinlik.io 1: published 
     // int status
     test('to test the property `status`', () async {
       // TODO
