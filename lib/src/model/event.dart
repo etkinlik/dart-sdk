@@ -29,8 +29,8 @@ part 'event.g.dart';
 /// * [isFree] - `true` if the event is free, otherwise `false`.
 /// * [posterUrl] - Event poster image URL.
 /// * [ticketUrl] - Direct ticket URL. Includes `publisher_code` (not the API token). When a ticket partner URL is missing, the redirect falls back to the event page.
-/// * [phone] - Contact phone for the event; null when not set.
-/// * [email] - Contact email for the event; null when not set.
+/// * [phone] - Contact phone for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended.
+/// * [email] - Contact email for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended.
 /// * [facebookUrl] - Facebook profile or page for the event; null when not set.
 /// * [twitterUrl] - Twitter handle or URL for the event; null when not set.
 /// * [hashtag] - Hashtag for the event; null when not set.
@@ -98,11 +98,11 @@ abstract class Event implements Built<Event, EventBuilder> {
   @BuiltValueField(wireName: r'ticket_url')
   String get ticketUrl;
 
-  /// Contact phone for the event; null when not set.
+  /// Contact phone for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended.
   @BuiltValueField(wireName: r'phone')
   String? get phone;
 
-  /// Contact email for the event; null when not set.
+  /// Contact email for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended.
   @BuiltValueField(wireName: r'email')
   String? get email;
 

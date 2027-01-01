@@ -85,13 +85,13 @@ void main() {
       // TODO
     });
 
-    // Contact phone for the event; null when not set.
+    // Contact phone for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended. 
     // String phone
     test('to test the property `phone`', () async {
       // TODO
     });
 
-    // Contact email for the event; null when not set.
+    // Contact email for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended. 
     // String email
     test('to test the property `email`', () async {
       // TODO

@@ -21,8 +21,8 @@ Name | Type | Description | Notes
 **isFree** | **bool** | `true` if the event is free, otherwise `false`.  | 
 **posterUrl** | **String** | Event poster image URL. | 
 **ticketUrl** | **String** | Direct ticket URL. Includes `publisher_code` (not the API token). When a ticket partner URL is missing, the redirect falls back to the event page.  | 
-**phone** | **String** | Contact phone for the event; null when not set. | [optional] 
-**email** | **String** | Contact email for the event; null when not set. | [optional] 
+**phone** | **String** | Contact phone for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended.  | [optional] 
+**email** | **String** | Contact email for the event; null when not set. From 25 January 2027 also null once 30 days have passed since the event ended.  | [optional] 
 **facebookUrl** | **String** | Facebook profile or page for the event; null when not set. | [optional] 
 **twitterUrl** | **String** | Twitter handle or URL for the event; null when not set. | [optional] 
 **hashtag** | **String** | Hashtag for the event; null when not set. | [optional] 
